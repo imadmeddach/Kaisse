@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-server/
+kaiss-dev.db*
+.kaiss-jwt-secret
+*.log
+.DS_Store

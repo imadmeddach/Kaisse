@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --kaiss-canvas: #F8FAFC;
+  --kaiss-surface: #FFFFFF;
+  --kaiss-border: #E2E8F0;
+  --kaiss-ink: #0F172A;
+  --kaiss-ink-muted: #475569;
+  --kaiss-subtle: #94A3B8;
+
+  --kaiss-primary: #059669;
+  --kaiss-primary-hover: #047857;
+  --kaiss-primary-soft: #ECFDF5;
+  --kaiss-accent: #1E293B;
+
+  --kaiss-success: #059669;
+  --kaiss-warning: #D97706;
+  --kaiss-danger: #DC2626;
+  --kaiss-info: #2563EB;
+  --kaiss-purple: #7C3AED;
+}
+
+.dark {
+  --kaiss-canvas: #0B1120;
+  --kaiss-surface: #111827;
+  --kaiss-border: #1E293B;
+  --kaiss-ink: #F8FAFC;
+  --kaiss-ink-muted: #94A3B8;
+  --kaiss-subtle: #64748B;
+  --kaiss-primary: #10B981;
+  --kaiss-primary-hover: #059669;
+  --kaiss-primary-soft: rgba(16, 185, 129, 0.14);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--kaiss-canvas);
+  color: var(--kaiss-ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+.font-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+}
