@@ -27,17 +27,21 @@ export function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [apiOffline, setApiOffline] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     apiFetch<{ settings: StorePublicSettings }>('/settings/public')
       .then((res) => {
-        if (res.settings) setSettings(res.settings);
+        if (res?.settings) setSettings(res.settings);
+        setApiOffline(false);
       })
-      .catch(() => {});
+      .catch(() => {
+        setApiOffline(true);
+      });
 
     apiFetch<{ users: PosUserSummary[] }>('/auth/pos-users')
-      .then((res) => setUsers(res.users))
+      .then((res) => setUsers(Array.isArray(res?.users) ? res.users : []))
       .catch(() => {});
   }, [setSettings]);
 
@@ -102,6 +106,12 @@ export function LoginPage() {
             {locale.toUpperCase()}
           </button>
         </div>
+
+        {apiOffline && (
+          <div className="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+            Mode aperçu statique : le serveur local SQLite (127.0.0.1:4321) n’est pas connecté à cette URL.
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-2 mb-5">
           <button

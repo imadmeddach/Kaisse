@@ -21,6 +21,13 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   }
 
   const res = await fetch(`/api${path}`, { ...init, headers });
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new ApiError(
+      'Serveur API local non connecté (mode statique).',
+      res.ok ? 503 : res.status,
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && path !== '/auth/pin-login' && path !== '/auth/login') {
