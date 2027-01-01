@@ -1,11 +1,28 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kaiss-pos",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-17",
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   "assets": {
-    "not_found_handling": "single-page-application"
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kaiss-db",
+      "database_id": "fb23c3a0-2f71-4a24-940e-7c4d91a80c64"
+    }
+  ],
+  "vars": {
+    "KAISS_JWT_SECRET": "kaiss-cloud-worker-jwt-secret-2027"
   }
 }
